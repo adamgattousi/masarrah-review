@@ -132,6 +132,12 @@
     }
     return { keys: keys, name: p.slice(pos), multi: true };
   }
+  // A bag added to the shop after p.json was written has an automatic key, made by the app from the product's address
+  // (slug): one digit + 3 characters of FNV-1a("a<digit>.<slug>"), the same as Reviews.autoKey() in the app. The page
+  // finds the slug back in the shop's sitemap and reads the bag (name, photo) live from its product page.
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function autoKey(salt, slug) { var v = fnv("a" + salt + "." + slug) % 46656, o = ""; for (var i = 0; i < 3; i++) { o = A36.charAt(v % 36) + o; v = Math.floor(v / 36); } return salt + o; }
+  function isAuto(k) { return /^[0-9][0-9a-z]{3}$/.test(k); }
   var path = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   var q = (location.search.replace(/^\?/, '').split(/[&=]/)[0] || '').replace(/[^A-Za-z0-9._-]/g, '');
   var token = '', keys = [], multi = false, signed = false, preName = '';
@@ -308,16 +314,18 @@
             if (!m) throw 0;
             var d = JSON.parse(m[1]), st = d.newStock || {};
             var sells = d.status === 'shown' && !d.isDeleted && !(d.trackStock && st.outOfStock && !st.continueSellingWhenOutOfStock);
-            finish(shown(d, sells));
+            var out = shown(d, sells), im = (d.images || [])[0] || {};
+            out.name = (d.name || "").trim(); out.img = im.md || im.lg || im.sm || "";
+            finish(out);
           });
         })
         .catch(function () { finish(null); });
     });
   }
   function dt(n) { return n.toFixed(2) + ' DT'; }
-  function showAlso(j, mine) {
+  function showAlso(j, mine, mineSlugs) {
     var ps = j.products || {}, cand = [];
-    var ok = function (x) { var p = ps[x]; return p && !p.gone && p.slug && mine.indexOf(x) < 0 && cand.indexOf(x) < 0; };
+    var ok = function (x) { var p = ps[x]; return p && !p.gone && p.slug && mine.indexOf(x) < 0 && (mineSlugs || []).indexOf(p.slug) < 0 && cand.indexOf(x) < 0; };
     mine.forEach(function (k) { ((ps[k] && ps[k].also) || []).forEach(function (x) { if (ok(x)) cand.push(x); }); });
     Object.keys(ps).forEach(function (x) { if (cand.length < 6 && ok(x)) cand.push(x); });
     cand = cand.slice(0, 6);
@@ -347,13 +355,47 @@
     });
   }
 
+  // The shop's sitemap (Access-Control-Allow-Origin *) lists every product page: the slugs an automatic key can mean.
+  function getText(url, ms) {
+    return new Promise(function (done) {
+      var ctl = window.AbortController ? new AbortController() : null, over = false;
+      var fin = function (x) { if (!over) { over = true; clearTimeout(t); done(x); } };
+      var t = setTimeout(function () { if (ctl) ctl.abort(); fin(null); }, ms);
+      fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.ok ? r.text() : null; }).then(fin, function () { fin(null); });
+    });
+  }
+  function resolveAuto(j, missing) {
+    return getText("https://masarrah.shop/sitemap.xml", 6000).then(function (xml) {
+      var slugs = [], re = /\/product\/([^<"\s\/?#]+)/g, m, ps = j.products || {};
+      while (xml && (m = re.exec(xml))) { var s0 = m[1]; try { s0 = decodeURIComponent(s0); } catch (e) { } if (slugs.indexOf(s0) < 0) slugs.push(s0); }
+      Object.keys(ps).forEach(function (k) { var s1 = ps[k] && ps[k].slug; if (s1 && slugs.indexOf(s1) < 0) slugs.push(s1); });
+      return Promise.all(missing.map(function (k) {
+        var salt = +k.charAt(0), hits = slugs.filter(function (s) { return autoKey(salt, s) === k; });
+        // normally one slug; two sharing a key (very rare): the first whose page answers. A sold-out bag can still be rated.
+        return hits.reduce(function (pr, s) {
+          return pr.then(function (got) { return got || live(s).then(function (l) { return l && l.name ? { name: l.name, img: l.img, slug: s } : null; }); });
+        }, Promise.resolve(null));
+      })).then(function (found) { var o = {}; missing.forEach(function (k, i) { if (found[i]) o[k] = found[i]; }); return o; });
+    }).catch(function () { return {}; });
+  }
+
   fetch('/p.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     data = j;
-    var list = [];
-    keys.forEach(function (k) { var p = j.products[k]; if (p && !p.gone && p.name) list.push([k, p]); });
-    if (list.length && signed && j.form) showBags(list);
-    else $('lead').textContent = 'Pour noter ton sac, ouvre le lien reçu par SMS après ta livraison.';
-    try { showAlso(j, keys); } catch (e) { }
+    var ps = j.products || {};
+    var known = function (k) { var p = ps[k]; return p && !p.gone && p.name; };
+    var missing = keys.filter(function (k) { return !known(k) && isAuto(k); });
+    return (missing.length ? resolveAuto(j, missing) : Promise.resolve({})).then(function (auto) {
+      var list = [], slugs = [];
+      keys.forEach(function (k) {
+        if (known(k)) list.push([k, ps[k]]);
+        else if (auto[k]) { list.push([k, auto[k]]); slugs.push(auto[k].slug); }
+        // a signed link whose bag the shop no longer shows (hidden, sitemap or page down): still rateable, the app checks it
+        else if (isAuto(k) && signed) list.push([k, { name: "Ton sac Masarrah", img: "/logo.webp" }]);
+      });
+      if (list.length && signed && j.form) showBags(list);
+      else $('lead').textContent = 'Pour noter ton sac, ouvre le lien reçu par SMS après ta livraison.';
+      try { showAlso(j, keys, slugs); } catch (e) { }
+    });
   }).catch(function () {
     $('lead').textContent = 'Page indisponible pour le moment. Réessaie dans un instant.';
   });
