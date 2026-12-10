@@ -10,6 +10,21 @@
  },
  "updated": "2026-12-10",
  "products": {
+  "cd": {
+   "id": "6b1ad26040314409a4fe65ee",
+   "slug": "sac-cabas-douceur",
+   "name": "Sac Cabas Douceur",
+   "img": "https://cdn.converty.shop/images/36129c4fd64d15cd6a187cc39f8ba6345557bcf6930f5f9d6ff9eb12837fbba1_md.webp",
+   "cat": "6ae75ae88528cc19a5f1d910",
+   "also": [
+    "cl",
+    "pd",
+    "gce",
+    "cs",
+    "pem",
+    "bd"
+   ]
+  },
   "pd": {
    "id": "6b16893baa705ca987020c5a",
    "slug": "sac-petite-dame",
@@ -21,8 +36,8 @@
     "mdr",
     "m",
     "v",
-    "bd",
-    "cl"
+    "cd",
+    "bd"
    ]
   },
   "bd": {
@@ -36,8 +51,8 @@
     "h",
     "fe",
     "m",
-    "pd",
-    "cl"
+    "cd",
+    "pd"
    ]
   },
   "cl": {
@@ -50,9 +65,9 @@
     "gce",
     "pem",
     "cs",
+    "cd",
     "pd",
-    "bd",
-    "v"
+    "bd"
    ]
   },
   "v": {
@@ -66,8 +81,8 @@
     "mdr",
     "m",
     "eu",
-    "bd",
-    "cl"
+    "cd",
+    "bd"
    ]
   },
   "mdr": {
@@ -81,8 +96,8 @@
     "v",
     "m",
     "eu",
-    "bd",
-    "cl"
+    "cd",
+    "bd"
    ]
   },
   "pfc": {
@@ -93,11 +108,11 @@
    "cat": "6ae75b298528cc19a5f1de87",
    "also": [
     "prb",
+    "cd",
     "pd",
     "bd",
     "cl",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "prb": {
@@ -108,11 +123,11 @@
    "cat": "6ae75b298528cc19a5f1de87",
    "also": [
     "pfc",
+    "cd",
     "pd",
     "bd",
     "cl",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "mpr": {
@@ -122,12 +137,12 @@
    "img": "https://cdn.converty.shop/images/a507d2fb9907cc46c595fbb24b6a2f3b2b222367de6c04a63e3ef1a846272ada_md.webp",
    "cat": "6ae75b208528cc19a5f1de0b",
    "also": [
+    "cd",
     "pd",
     "bd",
     "cl",
     "v",
-    "mdr",
-    "pfc"
+    "mdr"
    ]
   },
   "cs": {
@@ -137,12 +152,12 @@
    "img": "https://cdn.converty.shop/images/cf3d8e1e9e7a8df083c9ca9e16438df8b899d03397cb656d31bfcae5e2b60001_md.webp",
    "cat": "6ae75ae88528cc19a5f1d910",
    "also": [
+    "cd",
     "cl",
     "gce",
     "pem",
     "pd",
-    "bd",
-    "v"
+    "bd"
    ]
   },
   "fe": {
@@ -155,9 +170,9 @@
     "bd",
     "mc",
     "h",
+    "cd",
     "pd",
-    "cl",
-    "v"
+    "cl"
    ]
   },
   "gce": {
@@ -167,12 +182,12 @@
    "img": "https://cdn.converty.shop/images/7cea60d77ccb2b83d43e215790571f2964f64439aff19ae9690d0494f0f5ec92_md.webp",
    "cat": "6ae75ae88528cc19a5f1d910",
    "also": [
+    "cd",
     "cl",
     "cs",
     "pem",
     "pd",
-    "bd",
-    "v"
+    "bd"
    ]
   },
   "mc": {
@@ -185,9 +200,9 @@
     "bd",
     "fe",
     "h",
+    "cd",
     "pd",
-    "cl",
-    "v"
+    "cl"
    ]
   },
   "h": {
@@ -200,9 +215,9 @@
     "bd",
     "fe",
     "mc",
+    "cd",
     "pd",
-    "cl",
-    "v"
+    "cl"
    ]
   },
   "pem": {
@@ -214,10 +229,10 @@
    "also": [
     "m",
     "eu",
+    "cd",
     "cl",
     "cs",
-    "gce",
-    "pd"
+    "gce"
    ]
   },
   "m": {
@@ -231,8 +246,8 @@
     "v",
     "mdr",
     "eu",
-    "bd",
-    "cl"
+    "cd",
+    "bd"
    ]
   },
   "eu": {
@@ -246,8 +261,8 @@
     "v",
     "mdr",
     "m",
-    "bd",
-    "cl"
+    "cd",
+    "bd"
    ]
   }
  }
