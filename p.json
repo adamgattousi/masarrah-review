@@ -8,21 +8,36 @@
    "c": "entry.1419476438"
   }
  },
- "updated": "2026-11-23",
+ "updated": "2026-12-10",
  "products": {
+  "pd": {
+   "id": "6b16893baa705ca987020c5a",
+   "slug": "sac-petite-dame",
+   "name": "Sac Petite Dame + Porte-clé gratuit",
+   "img": "https://cdn.converty.shop/images/54ed07c21b142f208b2c7ae833eb0be123a97441128a6ab20726487ce1dda647_md.webp",
+   "cat": "6ae75b0cfa3a79213de3b68b",
+   "also": [
+    "eu",
+    "mdr",
+    "m",
+    "v",
+    "bd",
+    "cl"
+   ]
+  },
   "bd": {
    "id": "6aff6915c9d9b6453f101cac",
    "slug": "sac-bowling-damier",
    "name": "Sac Bowling Damier",
-   "img": "https://cdn.converty.shop/images/496959caf1ea681c1eacff65741fd2df2957ab8f94033295de750937e475a7f8_md.webp",
+   "img": "https://cdn.converty.shop/images/4683315b820df33317ebb9b38ee6785952bf8432fb811b8245400eab34320a09_md.webp",
    "cat": "6ae75b02fa3a79213de3b600",
    "also": [
     "mc",
     "h",
     "fe",
     "m",
-    "cl",
-    "v"
+    "pd",
+    "cl"
    ]
   },
   "cl": {
@@ -35,9 +50,9 @@
     "gce",
     "pem",
     "cs",
+    "pd",
     "bd",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "v": {
@@ -47,12 +62,12 @@
    "img": "https://cdn.converty.shop/images/77278290a36a7430818e77f2806cc9730a0520346442f019c4650062863ef112_md.webp",
    "cat": "6ae75b0cfa3a79213de3b68b",
    "also": [
+    "pd",
     "mdr",
     "m",
     "eu",
     "bd",
-    "cl",
-    "pfc"
+    "cl"
    ]
   },
   "mdr": {
@@ -62,12 +77,12 @@
    "img": "https://cdn.converty.shop/images/ef58c03f90985497d3f90824cce3bbd2bea8ddafcfca9049e209c814fc3d6fd2_md.webp",
    "cat": "6ae75b0cfa3a79213de3b68b",
    "also": [
+    "pd",
     "v",
     "m",
     "eu",
     "bd",
-    "cl",
-    "pfc"
+    "cl"
    ]
   },
   "pfc": {
@@ -78,11 +93,11 @@
    "cat": "6ae75b298528cc19a5f1de87",
    "also": [
     "prb",
+    "pd",
     "bd",
     "cl",
     "v",
-    "mdr",
-    "mpr"
+    "mdr"
    ]
   },
   "prb": {
@@ -93,11 +108,11 @@
    "cat": "6ae75b298528cc19a5f1de87",
    "also": [
     "pfc",
+    "pd",
     "bd",
     "cl",
     "v",
-    "mdr",
-    "mpr"
+    "mdr"
    ]
   },
   "mpr": {
@@ -107,12 +122,12 @@
    "img": "https://cdn.converty.shop/images/a507d2fb9907cc46c595fbb24b6a2f3b2b222367de6c04a63e3ef1a846272ada_md.webp",
    "cat": "6ae75b208528cc19a5f1de0b",
    "also": [
+    "pd",
     "bd",
     "cl",
     "v",
     "mdr",
-    "pfc",
-    "prb"
+    "pfc"
    ]
   },
   "cs": {
@@ -125,9 +140,9 @@
     "cl",
     "gce",
     "pem",
+    "pd",
     "bd",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "fe": {
@@ -140,9 +155,9 @@
     "bd",
     "mc",
     "h",
+    "pd",
     "cl",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "gce": {
@@ -155,24 +170,24 @@
     "cl",
     "cs",
     "pem",
+    "pd",
     "bd",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "mc": {
    "id": "6ade3dbd904a26d90fd4526f",
    "slug": "sac-mk-classic",
-   "name": "Sac Bowling Damier",
-   "img": "https://cdn.converty.shop/images/7db2cd7b679c069f717fba8c6304648ac1f6e33616071447ed7024f3387a947c_md.webp",
+   "name": "Sac Dôme Classique",
+   "img": "https://cdn.converty.shop/images/98dbdd6bdaae7cfa343c1bff32f88b0e4f8695c3555aa2d28e84fb23bd49de09_md.webp",
    "cat": "6ae75b02fa3a79213de3b600",
    "also": [
     "bd",
     "fe",
     "h",
+    "pd",
     "cl",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "h": {
@@ -185,9 +200,9 @@
     "bd",
     "fe",
     "mc",
+    "pd",
     "cl",
-    "v",
-    "mdr"
+    "v"
    ]
   },
   "pem": {
@@ -202,7 +217,7 @@
     "cl",
     "cs",
     "gce",
-    "bd"
+    "pd"
    ]
   },
   "m": {
@@ -212,12 +227,12 @@
    "img": "https://cdn.converty.shop/images/2e451ce43d2de268f9c96b04c30a653332bdf8bf4088bd2193e7fa8f44f963e2_md.webp",
    "cat": "6ae75b0cfa3a79213de3b68b",
    "also": [
+    "pd",
     "v",
     "mdr",
     "eu",
     "bd",
-    "cl",
-    "pfc"
+    "cl"
    ]
   },
   "eu": {
@@ -227,12 +242,12 @@
    "img": "https://cdn.converty.shop/images/207e7cc14d2649817ac46261f999450538a89370a0328df9a5d768d7b8c1f721_md.webp",
    "cat": "6ae75b0cfa3a79213de3b68b",
    "also": [
+    "pd",
     "v",
     "mdr",
     "m",
     "bd",
-    "cl",
-    "pfc"
+    "cl"
    ]
   }
  }
